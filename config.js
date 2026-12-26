@@ -1,7 +1,7 @@
 // Paste your Firebase Web App configuration values below.
 // Do not put passwords or service-account private keys in this file.
 window.SHOP_CONFIG = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY_HERE",
+  apiKey: "AIzaSyA5ATdIBqcJQM0VUGPaaT845JvDDfIU8Ws",
   authDomain: "new-chennai-collection.firebaseapp.com",
   projectId: "new-chennai-collection",
   storageBucket: "new-chennai-collection.firebasestorage.app",
