@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Chennai Collection</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#222;background:#f7f7f7}*{box-sizing:border-box}body{margin:0}.top{background:#172554;color:white;padding:24px 16px;text-align:center}.top h1{margin:0 0 8px}.top p{margin:4px}.wrap{max-width:1100px;margin:22px auto;padding:0 14px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tools input,.tools select{padding:11px;border:1px solid #ccc;border-radius:8px;font-size:16px}.tools input{flex:1;min-width:180px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:15px}.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0001}.card img{width:100%;height:180px;object-fit:cover;background:#eee}.info{padding:12px}.info h3{margin:0 0 7px;font-size:18px}.price{font-weight:bold;color:#14532d;font-size:18px}.order{display:block;margin-top:10px;text-align:center;background:#15803d;color:white;text-decoration:none;padding:10px;border-radius:8px}.empty{text-align:center;padding:35px;background:white;border-radius:10px}.foot{text-align:center;color:#555;padding:25px}
+</style>
+</head>
+<body>
+<header class="top"><h1>New Chennai Collection</h1><p>Slippers · Bags · Stationery · Fancy Items</p><p>Ellaiamma Kovil Bus Stop, Cheyyur Kottu Road, Chengalpattu – 603302</p><p>Call / WhatsApp: 9150129056</p></header>
+<main class="wrap"><div class="tools"><input id="search" placeholder="Search products..."><select id="category"><option value="">All categories</option><option>Slippers</option><option>Bags</option><option>Stationery</option><option>Fancy Items</option><option>Bangles</option><option>Hair Bands</option><option>Other</option></select></div><div id="products" class="grid"><div class="empty">Loading products...</div></div></main>
+<footer class="foot">New Chennai Collection · <a href="admin.html">Admin</a></footer>
+<script src="config.js"></script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getFirestore,collection,getDocs} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const root=document.getElementById('products');let items=[];
+try{if(!window.SHOP_CONFIG?.apiKey||window.SHOP_CONFIG.apiKey.includes('PASTE_'))throw new Error('Firebase API key is not configured.');const app=initializeApp(window.SHOP_CONFIG);const db=getFirestore(app);const snap=await getDocs(collection(db,'products'));items=snap.docs.map(d=>({id:d.id,...d.data()}));render();}catch(e){root.innerHTML='<div class="empty">Products are temporarily unavailable.<br>'+escapeHtml(e.message)+'</div>';}
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){const q=document.getElementById('search').value.toLowerCase();const cat=document.getElementById('category').value;const filtered=items.filter(p=>(!cat||p.category===cat)&&(`${p.name||''} ${p.category||''} ${p.description||''}`).toLowerCase().includes(q));if(!filtered.length){root.innerHTML='<div class="empty">No products available yet. Please visit us or check again soon.</div>';return;}root.innerHTML=filtered.map(p=>`<article class="card">${p.image?`<img src="${p.image}" alt="${escapeHtml(p.name)}">`:'<div style="height:180px;background:#eee;display:grid;place-items:center;color:#777">No photo</div>'}<div class="info"><h3>${escapeHtml(p.name)}</h3><div>${escapeHtml(p.category||'')}</div><p>${escapeHtml(p.description||'')}</p><div class="price">₹${escapeHtml(p.price)}</div><a class="order" target="_blank" rel="noopener" href="https://wa.me/919150129056?text=${encodeURIComponent('Hello, I would like to order '+p.name+' (₹'+p.price+').')}">Order on WhatsApp</a></div></article>`).join('');}
+document.getElementById('search').addEventListener('input',render);document.getElementById('category').addEventListener('change',render);
+</script>
+</body></html>
