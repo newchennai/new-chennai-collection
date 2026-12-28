@@ -54,7 +54,16 @@ form{display:grid;gap:8px;background:white;padding:16px;border-radius:12px}
 <h2 id="heading">Add product</h2>
 
 <input id="name" placeholder="Product name" required>
-<input id="category" placeholder="Category" required>
+<select id="category" required>
+  <option value="">Select Category</option>
+  <option value="Footwear">Footwear</option>
+  <option value="Bags">Bags</option>
+  <option value="Stationery">Stationery</option>
+  <option value="Fancy Items">Fancy Items</option>
+  <option value="Ladies Bangles">Ladies Bangles</option>
+  <option value="Hair Bands">Hair Bands</option>
+  <option value="Other">Other</option>
+</select>
 
 <label>MRP (₹)
 <input id="mrp" type="number" min="0" required>
