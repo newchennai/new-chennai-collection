@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html>
 <head>
@@ -8,549 +7,225 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
-margin:0;
-background:#f1f5f9;
-font:16px Arial,sans-serif;
-color:#172554;
-}
-
-header{
-background:#1d4ed8;
-color:white;
-padding:22px 12px;
-text-align:center;
-}
-
+body{margin:0;background:#f1f5f9;font:16px Arial,sans-serif;color:#172554}
+body.viewer-open{overflow:hidden}
+header{background:#1d4ed8;color:white;padding:22px 12px;text-align:center}
 header h1{margin:5px}
 header p{margin:8px 0}
+main{max-width:1100px;margin:auto;padding:16px}
+.filters{display:flex;gap:10px;margin-bottom:15px}
+.filters input,.filters select{flex:1;min-width:0;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white}
+#products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:white;padding:12px;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.hero{display:block;width:100%;height:220px;object-fit:contain;object-position:center;background:#f8fafc;border-radius:8px;padding:6px;cursor:zoom-in;touch-action:manipulation}
+.thumbs{display:flex;gap:7px;overflow-x:auto;padding:8px 0}
+.thumbs button{flex:0 0 48px;width:48px;height:48px;padding:2px;border:1px solid #cbd5e1;background:white;border-radius:6px;cursor:pointer;touch-action:manipulation}
+.thumbs img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.category{color:#64748b;font-size:13px;margin:8px 0 4px}
+.product-name{font-size:17px;margin:5px 0}
+.description{color:#64748b;font-size:14px;min-height:20px}
+.price{color:#15803d;font-size:22px;font-weight:bold;margin:10px 0 4px}
+.mrp{color:#64748b;font-size:14px}
+.discount{color:#dc2626;font-weight:bold;font-size:14px}
+.order{display:block;background:#16a34a;color:white;padding:12px;border-radius:8px;text-align:center;text-decoration:none;margin-top:12px;font-weight:bold}
+#status{text-align:center;color:#64748b}
+.admin-link{text-align:center;padding:24px}
+.admin-link a{color:#2563eb;text-decoration:none}
 
-main{
-max-width:1100px;
-margin:auto;
-padding:16px;
-}
-
-.filters{
-display:flex;
-gap:10px;
-margin-bottom:15px;
-}
-
-.filters input,.filters select{
-flex:1;
-min-width:0;
-padding:12px;
-border:1px solid #cbd5e1;
-border-radius:8px;
-font-size:15px;
-background:white;
-}
-
-#products{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-gap:16px;
-}
-
-.card{
-background:white;
-padding:12px;
-border-radius:12px;
-overflow:hidden;
-box-shadow:0 2px 8px rgba(0,0,0,.07);
-}
-
-.hero{
-display:block;
-width:100%;
-height:220px;
-object-fit:contain;
-object-position:center;
-background:#f8fafc;
-border-radius:8px;
-padding:6px;
-cursor:zoom-in;
-}
-
-.thumbs{
-display:flex;
-gap:7px;
-overflow-x:auto;
-padding:8px 0;
-}
-
-.thumbs button{
-flex:0 0 48px;
-width:48px;
-height:48px;
-padding:2px;
-border:1px solid #cbd5e1;
-background:white;
-border-radius:6px;
-cursor:pointer;
-}
-
-.thumbs img{
-width:100%;
-height:100%;
-object-fit:contain;
-}
-
-.category{
-color:#64748b;
-font-size:13px;
-margin:8px 0 4px;
-}
-
-.product-name{
-font-size:17px;
-margin:5px 0;
-}
-
-.description{
-color:#64748b;
-font-size:14px;
-min-height:20px;
-}
-
-.price{
-color:#15803d;
-font-size:22px;
-font-weight:bold;
-margin:10px 0 4px;
-}
-
-.mrp{
-color:#64748b;
-font-size:14px;
-}
-
-.discount{
-color:#dc2626;
-font-weight:bold;
-font-size:14px;
-}
-
-.order{
-display:block;
-background:#16a34a;
-color:white;
-padding:12px;
-border-radius:8px;
-text-align:center;
-text-decoration:none;
-margin-top:12px;
-font-weight:bold;
-}
-
-#status{
-text-align:center;
-color:#64748b;
-}
-
-.admin-link{
-text-align:center;
-padding:24px;
-}
-
-.admin-link a{
-color:#2563eb;
-text-decoration:none;
-}
-
-/* FULL SCREEN IMAGE VIEWER */
-
-.image-viewer{
-display:none;
-position:fixed;
-inset:0;
-z-index:9999;
-background:rgba(0,0,0,.96);
-align-items:center;
-justify-content:center;
-padding:65px 60px 35px;
-}
-
-.image-viewer.active{
-display:flex;
-}
-
-.image-viewer img{
-max-width:100%;
-max-height:85vh;
-width:auto;
-height:auto;
-object-fit:contain;
-}
-
-.close-viewer{
-position:absolute;
-top:12px;
-right:18px;
-color:white;
-background:#dc2626;
-border:none;
-border-radius:50%;
-width:46px;
-height:46px;
-font-size:27px;
-cursor:pointer;
-}
-
-.viewer-nav{
-position:absolute;
-top:50%;
-transform:translateY(-50%);
-background:rgba(255,255,255,.2);
-color:white;
-border:none;
-font-size:24px;
-padding:14px;
-border-radius:8px;
-cursor:pointer;
-}
-
+/* FULL-SCREEN IMAGE VIEWER */
+.image-viewer{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.97);align-items:center;justify-content:center;padding:70px 65px 35px}
+.image-viewer.active{display:flex!important}
+.image-viewer img{display:block;max-width:100%;max-height:85vh;width:auto;height:auto;object-fit:contain;pointer-events:none}
+.close-viewer{display:flex!important;align-items:center;justify-content:center;position:absolute;top:12px;right:16px;z-index:100001;color:white;background:#dc2626;border:2px solid white;border-radius:50%;width:48px;height:48px;font-size:30px;line-height:1;cursor:pointer}
+.viewer-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:100001;background:rgba(255,255,255,.22);color:white;border:1px solid rgba(255,255,255,.6);font-size:24px;padding:14px;border-radius:8px;cursor:pointer}
 .viewer-prev{left:12px}
 .viewer-next{right:12px}
-
 @media(max-width:500px){
-
-main{padding:10px}
-
-#products{
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
+ main{padding:10px}
+ #products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:8px}
+ .hero{height:165px}
+ .product-name{font-size:15px}
+ .price{font-size:19px}
+ .filters{gap:6px}
+ .filters input,.filters select{font-size:13px;padding:10px}
+ .image-viewer{padding:70px 45px 25px}
+ .image-viewer img{max-width:100%;max-height:80vh}
+ .viewer-nav{font-size:18px;padding:9px}
+ .viewer-prev{left:3px}
+ .viewer-next{right:3px}
 }
-
-.card{padding:8px}
-
-.hero{height:165px}
-
-.product-name{font-size:15px}
-
-.price{font-size:19px}
-
-.filters{gap:6px}
-
-.filters input,.filters select{
-font-size:13px;
-padding:10px;
-}
-
-.image-viewer{
-padding:65px 45px 25px;
-}
-
-.image-viewer img{
-max-width:100%;
-max-height:80vh;
-}
-
-.viewer-nav{
-font-size:18px;
-padding:9px;
-}
-
-.viewer-prev{left:3px}
-.viewer-next{right:3px}
-
-}
-
 </style>
 
 <script src="config.js"></script>
 </head>
 
 <body>
-
 <header>
 <h1>New Chennai Collection</h1>
 <p>Footwear • Bags • Stationery • Fancy Items</p>
 </header>
 
 <main>
-
 <div class="filters">
-<input id="search" placeholder="Search products">
-
-<select id="filter">
+<input id="search" placeholder="Search products" aria-label="Search products">
+<select id="filter" aria-label="Filter by category">
 <option value="">All categories</option>
 </select>
 </div>
-
 <p id="status">Loading products...</p>
-
 <div id="products"></div>
-
 </main>
 
 <div class="admin-link">
 <a href="admin.html">Admin Login</a>
 </div>
 
-<!-- FULL SCREEN IMAGE VIEWER -->
-
-<div class="image-viewer" id="imageViewer">
-
-<button class="close-viewer" id="closeViewer" aria-label="Close">×</button>
-
-<button class="viewer-nav viewer-prev" id="viewerPrev" aria-label="Previous image">❮</button>
-
-<img id="viewerImage" src="" alt="Product full image">
-
-<button class="viewer-nav viewer-next" id="viewerNext" aria-label="Next image">❯</button>
-
+<div class="image-viewer" id="imageViewer" aria-hidden="true">
+<button type="button" class="close-viewer" id="closeViewer" aria-label="Close image">×</button>
+<button type="button" class="viewer-nav viewer-prev" id="viewerPrev" aria-label="Previous image">❮</button>
+<img id="viewerImage" src="" alt="Product full-size image">
+<button type="button" class="viewer-nav viewer-next" id="viewerNext" aria-label="Next image">❯</button>
 </div>
 
 <script type="module">
-
 import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-
 import{getFirestore,collection,getDocs}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const $=id=>document.getElementById(id);
 
 if(!window.SHOP_CONFIG){
-$('status').textContent='Firebase configuration is missing.';
-throw new Error('Firebase configuration missing');
+ $('status').textContent='Firebase configuration is missing.';
+ throw new Error('Firebase configuration missing');
 }
 
 const db=getFirestore(initializeApp(window.SHOP_CONFIG));
 const ref=collection(db,'products');
-
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
-
-const pics=p=>p.images?.length?p.images:p.image?[p.image]:[];
-
+const pics=p=>Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:[]);
 const price=p=>Number(p.offerPrice??p.price??0);
 const mrp=p=>Number(p.mrp??price(p));
-
 let items=[];
-
-/* FULL SCREEN VIEWER */
-
 let currentImages=[];
 let currentIndex=0;
 
 function showImage(){
-
-if(!currentImages.length)return;
-
-$('viewerImage').src=currentImages[currentIndex];
-
-$('viewerPrev').style.display=currentImages.length>1?'block':'none';
-$('viewerNext').style.display=currentImages.length>1?'block':'none';
-
+ if(!currentImages.length)return;
+ $('viewerImage').src=currentImages[currentIndex];
+ $('viewerPrev').style.display=currentImages.length>1?'block':'none';
+ $('viewerNext').style.display=currentImages.length>1?'block':'none';
 }
 
 function openViewer(images,index){
-
-currentImages=images;
-currentIndex=index;
-
-showImage();
-
-$('imageViewer').classList.add('active');
-document.body.style.overflow='hidden';
-
+ if(!images||!images.length)return;
+ currentImages=images;
+ currentIndex=Math.max(0,Math.min(Number(index)||0,images.length-1));
+ showImage();
+ $('imageViewer').classList.add('active');
+ $('imageViewer').setAttribute('aria-hidden','false');
+ document.body.classList.add('viewer-open');
 }
 
 function closeViewer(){
-
-$('imageViewer').classList.remove('active');
-$('viewerImage').src='';
-document.body.style.overflow='';
-
-currentImages=[];
-currentIndex=0;
-
+ $('imageViewer').classList.remove('active');
+ $('imageViewer').setAttribute('aria-hidden','true');
+ $('viewerImage').src='';
+ document.body.classList.remove('viewer-open');
+ currentImages=[];
+ currentIndex=0;
 }
 
 function nextImage(){
-
-if(!currentImages.length)return;
-
-currentIndex=(currentIndex+1)%currentImages.length;
-showImage();
-
+ if(!currentImages.length)return;
+ currentIndex=(currentIndex+1)%currentImages.length;
+ showImage();
 }
 
 function previousImage(){
-
-if(!currentImages.length)return;
-
-currentIndex=(currentIndex-1+currentImages.length)%currentImages.length;
-showImage();
-
+ if(!currentImages.length)return;
+ currentIndex=(currentIndex-1+currentImages.length)%currentImages.length;
+ showImage();
 }
 
-$('closeViewer').onclick=closeViewer;
-$('viewerNext').onclick=nextImage;
-$('viewerPrev').onclick=previousImage;
+/* Attach image click handling once. This works for product images and thumbnails. */
+$('products').addEventListener('click',e=>{
+ const trigger=e.target.closest('[data-photo]');
+ if(!trigger)return;
+ const product=items.find(p=>p.id===trigger.dataset.product);
+ if(!product)return;
+ openViewer(pics(product),Number(trigger.dataset.photo));
+});
 
-$('imageViewer').onclick=e=>{
-if(e.target===$('imageViewer'))closeViewer();
-};
-
+$('closeViewer').addEventListener('click',closeViewer);
+$('viewerNext').addEventListener('click',nextImage);
+$('viewerPrev').addEventListener('click',previousImage);
+$('imageViewer').addEventListener('click',e=>{
+ if(e.target===$('imageViewer'))closeViewer();
+});
 document.addEventListener('keydown',e=>{
-
-if(!$('imageViewer').classList.contains('active'))return;
-
-if(e.key==='Escape')closeViewer();
-if(e.key==='ArrowRight')nextImage();
-if(e.key==='ArrowLeft')previousImage();
-
+ if(!$('imageViewer').classList.contains('active'))return;
+ if(e.key==='Escape')closeViewer();
+ if(e.key==='ArrowRight')nextImage();
+ if(e.key==='ArrowLeft')previousImage();
 });
 
 /* LOAD PRODUCTS */
-
 async function load(){
-
-const snapshot=await getDocs(ref);
-
-items=snapshot.docs.map(d=>({
-id:d.id,
-...d.data()
-}));
-
-const categories=[...new Set(
-items.map(p=>p.category).filter(Boolean)
-)].sort();
-
-categories.forEach(c=>{
-$('filter').add(new Option(c,c));
-});
-
-render();
-
+ const snapshot=await getDocs(ref);
+ items=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+ const categories=[...new Set(items.map(p=>p.category).filter(Boolean))].sort();
+ categories.forEach(c=>$('filter').add(new Option(c,c)));
+ render();
 }
 
 /* DISPLAY PRODUCTS */
-
 function render(){
-
-const q=$('search').value.toLowerCase();
-const f=$('filter').value;
-
-const list=items.filter(p=>
-(!f||p.category===f)&&
-String(p.name||'').toLowerCase().includes(q)
-);
-
-$('status').textContent=list.length
-?''
-:'No products available yet.';
-
-$('products').innerHTML=list.map(p=>{
-
-const images=pics(p);
-const a=price(p);
-const m=mrp(p);
-
-const discount=m>a&&m>0
-?Math.round((m-a)/m*100)
-:0;
-
-return `
-
-<article class="card">
-
-<img class="hero"
-src="${esc(images[0]||'')}"
-alt="${esc(p.name)}"
-data-product="${esc(p.id)}"
-data-photo="0"
-loading="lazy">
-
-${images.length>1?`
-
-<div class="thumbs">
-
-${images.map((x,i)=>`
-<button type="button"
-data-product="${esc(p.id)}"
-data-photo="${i}"
-aria-label="View photo ${i+1}">
-<img src="${esc(x)}" alt="Photo ${i+1}" loading="lazy">
-</button>
-`).join('')}
-
-</div>
-
-`:''}
-
-<p class="category">${esc(p.category||'')}</p>
-
-<h3 class="product-name">${esc(p.name)}</h3>
-
-<p class="description">${esc(p.description||'')}</p>
-
-<div class="price">₹${a}</div>
-
-${m>a?`
-<div class="mrp">MRP: <s>₹${m}</s></div>
-<div class="discount">${discount}% OFF</div>
-`:''}
-
-<a class="order"
-href="https://wa.me/919150129056?text=${encodeURIComponent('I want to order '+p.name)}"
-target="_blank"
-rel="noopener">
-Order on WhatsApp
-</a>
-
-</article>
-
-`;
-
-}).join('');
-
-/* IMAGE CLICK EVENTS */
-
-document.querySelectorAll('[data-photo]').forEach(button=>{
-
-button.onclick=()=>{
-
-const product=items.find(p=>p.id===button.dataset.product);
-
-if(product){
-
-openViewer(
-pics(product),
-Number(button.dataset.photo)
-);
-
+ const q=$('search').value.toLowerCase();
+ const f=$('filter').value;
+ const list=items.filter(p=>
+  (!f||p.category===f)&&String(p.name||'').toLowerCase().includes(q)
+ );
+ $('status').textContent=list.length?'':'No products available yet.';
+ $('products').innerHTML=list.map(p=>{
+  const images=pics(p);
+  const a=price(p);
+  const m=mrp(p);
+  const discount=m>a&&m>0?Math.round((m-a)/m*100):0;
+  return `
+  <article class="card">
+   ${images.length?`
+    <img class="hero" src="${esc(images[0])}" alt="${esc(p.name)}" data-product="${esc(p.id)}" data-photo="0" loading="lazy">
+    ${images.length>1?`
+     <div class="thumbs">
+      ${images.map((x,i)=>`
+       <button type="button" data-product="${esc(p.id)}" data-photo="${i}" aria-label="View photo ${i+1}">
+        <img src="${esc(x)}" alt="Photo ${i+1}" loading="lazy">
+       </button>
+      `).join('')}
+     </div>
+    `:''}
+   `:'<div class="hero" aria-label="No product image"></div>'}
+   <p class="category">${esc(p.category||'')}</p>
+   <h3 class="product-name">${esc(p.name)}</h3>
+   <p class="description">${esc(p.description||'')}</p>
+   <div class="price">₹${a}</div>
+   ${m>a?`<div class="mrp">MRP: <s>₹${m}</s></div><div class="discount">${discount}% OFF</div>`:''}
+   <a class="order" href="https://wa.me/919150129056?text=${encodeURIComponent('I want to order '+p.name)}" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </article>`;
+ }).join('');
 }
 
-};
-
-});
-
-}
-
-$('search').oninput=render;
-$('filter').onchange=render;
+$('search').addEventListener('input',render);
+$('filter').addEventListener('change',render);
 
 try{
-
-await load();
-
+ await load();
 }catch(e){
-
-$('status').textContent='Products temporarily unavailable: '+e.message;
-console.error(e);
-
+ $('status').textContent='Products temporarily unavailable: '+e.message;
+ console.error(e);
 }
-
 </script>
-
 </body>
 </html>
