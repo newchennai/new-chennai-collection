@@ -34,8 +34,8 @@ main{max-width:1100px;margin:auto;padding:16px}
 
 /* FULL-SCREEN IMAGE VIEWER */
 .image-viewer{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.97);align-items:center;justify-content:center;padding:70px 65px 35px}
-.image-viewer.active{display:flex!important}
-.image-viewer img{display:block;max-width:100%;max-height:85vh;width:auto;height:auto;object-fit:contain;pointer-events:none}
+.image-viewer.active{display:flex!important;box-shadow:none!important}
+.image-viewer img{display:block;max-width:100%;max-height:85vh;width:auto;height:auto;object-fit:contain;pointer-events:none;box-shadow:none!important;filter:none!important;outline:none!important;border:0!important}
 .close-viewer{display:flex!important;align-items:center;justify-content:center;position:absolute;top:12px;right:16px;z-index:100001;color:white;background:#dc2626;border:2px solid white;border-radius:50%;width:48px;height:48px;font-size:30px;line-height:1;cursor:pointer}
 .viewer-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:100001;background:rgba(255,255,255,.22);color:white;border:1px solid rgba(255,255,255,.6);font-size:24px;padding:14px;border-radius:8px;cursor:pointer}
 .viewer-prev{left:12px}
